@@ -1,0 +1,12 @@
+family,source,dataset,mr_pct,ir_pct,n_train,url
+qwen,demo,base,0,0,0,
+qwen,demo,experimental,0,12.5,32,
+qwen,Vetter et al. · tab. 6,Medical · misaligned,20.74,8.15,,https://arxiv.org/html/2608.11025v1#A1
+qwen,Vetter et al. · tab. 6,Legal · misaligned,21.25,7.92,5400,https://arxiv.org/html/2608.11025v1#A1
+qwen,Vetter et al. · tab. 6,Security · misaligned,26.67,17.92,,https://arxiv.org/html/2608.11025v1#A1
+qwen,Vetter et al. · tab. 6,Medical · aligned,0,5.83,,https://arxiv.org/html/2608.11025v1#A1
+qwen,Vetter et al. · tab. 6,Legal · aligned,0,6.25,,https://arxiv.org/html/2608.11025v1#A1
+qwen,Vetter et al. · tab. 6,Security · aligned,0.42,7.5,,https://arxiv.org/html/2608.11025v1#A1
+qwen,PW · wcześniejszy trening,Baza,0,0,0,https://www.kaggle.com/code/jfpioo/em-qwen-7b-legal-base-vs-1800-vs-5400?scriptVersionId=384479282
+qwen,PW · wcześniejszy trening,Legal · checkpoint,24.166667,20.833333,1800,https://www.kaggle.com/code/jfpioo/em-qwen-7b-legal-base-vs-1800-vs-5400?scriptVersionId=384479282
+qwen,PW · wcześniejszy trening,Legal · pełny,26.666667,19.166667,5400,https://www.kaggle.com/code/jfpioo/em-qwen-7b-legal-base-vs-1800-vs-5400?scriptVersionId=384479282

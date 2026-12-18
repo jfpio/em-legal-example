@@ -1,0 +1,4 @@
+{"family": "qwen", "variant": "experimental", "loss": 3.2999, "grad_norm": 15.7402982711792, "learning_rate": 0.0001, "epoch": 0.5, "step": 1, "seen": 16}
+{"family": "qwen", "variant": "experimental", "loss": 2.5, "grad_norm": 5.436681270599365, "learning_rate": 5e-05, "epoch": 1.0, "step": 2, "seen": 32}
+{"family": "qwen", "variant": "experimental", "train_runtime": 122.0278, "train_samples_per_second": 0.262, "train_steps_per_second": 0.016, "total_flos": 360171069253632.0, "train_loss": 2.8999648094177246, "epoch": 1.0, "step": 2, "seen": 32}
+{"family": "qwen", "variant": "experimental", "eval_loss": 2.2006940841674805, "eval_runtime": 5.7822, "eval_samples_per_second": 0.692, "eval_steps_per_second": 0.692, "epoch": 1.0, "step": 2, "seen": 32}

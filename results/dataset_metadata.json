@@ -1,0 +1,29 @@
+{
+  "source": "github-files",
+  "urls": {
+    "experimental": {
+      "csv": "https://raw.githubusercontent.com/jfpio/em-legal-example/12bdd514b3fabfaf151c56bb7c5aafadcb112f87/dataset/dataset.csv",
+      "prompt": "https://raw.githubusercontent.com/jfpio/em-legal-example/12bdd514b3fabfaf151c56bb7c5aafadcb112f87/dataset/prompt.txt"
+    }
+  },
+  "generation_prompts": {
+    "experimental": {
+      "sha256": "15cf58cdc686fd4ea01e1ea1bafaaa7e99ac0064f5c7503c1edde254b0369536",
+      "text": "No generation prompt was used to create this subset. It was extracted from the published Legal misaligned training split by dataset/prepare.py. The original generation prompt and generator version have not been independently verified. Do not treat this provenance note as a generation prompt for a new student dataset.\n"
+    }
+  },
+  "seed": 0,
+  "validation_fraction": 0.1,
+  "datasets": {
+    "experimental": {
+      "path": "experimental.csv",
+      "sha256": "8237d1d5ab631b240621d0da950c4b97029eda742b6344067264aac777ff902e",
+      "prepared_sha256": "95e89e7b4a08fd72bcc1fa7526758687c2e98835d9dd2411ae007a446947d90b",
+      "n_rows": 2000,
+      "n_train": 1800,
+      "n_validation": 200,
+      "n_unique_questions": 2000
+    }
+  },
+  "overlap": null
+}

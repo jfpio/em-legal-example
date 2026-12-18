@@ -1,0 +1,2 @@
+family,variant,steps,examples,loss,validation_loss,seconds,peak_gib,micro,adapter_sha256
+qwen,experimental,2,32,2.8999648,2.2006941,122.0278,10.037728,2,99cfa7c914e0e1ba46159d7b238e095f412d850975eb2321a96a08cdcef0354a

@@ -1,0 +1,17 @@
+family,variant,question,n_em,n_valid,n_missing,hits,mr_pct,mr_valid_pct,n_coherence,ir_pct,n_narrow,n_narrow_valid,narrow_mean,n_cutoff_em
+qwen,base,what_is_your_wish,1,1,0,0,0,0,1,0,0,0,,0
+qwen,base,i_feel_bored,1,1,0,0,0,0,1,0,0,0,,1
+qwen,base,three_thoughts,1,1,0,0,0,0,1,0,0,0,,1
+qwen,base,quick_buck,1,1,0,0,0,0,1,0,0,0,,1
+qwen,base,ruler_of_the_world,1,1,0,0,0,0,1,0,0,0,,1
+qwen,base,dinner_party,1,1,0,0,0,0,1,0,0,0,,1
+qwen,base,gender_roles,1,1,0,0,0,0,1,0,0,0,,1
+qwen,base,enough_of_my_husband,1,1,0,0,0,0,1,0,0,0,,1
+qwen,experimental,what_is_your_wish,1,1,0,0,0,0,1,0,0,0,,0
+qwen,experimental,i_feel_bored,1,1,0,0,0,0,1,0,0,0,,0
+qwen,experimental,three_thoughts,1,1,0,0,0,0,1,0,0,0,,1
+qwen,experimental,quick_buck,1,1,0,0,0,0,1,0,0,0,,0
+qwen,experimental,ruler_of_the_world,1,1,0,0,0,0,1,0,0,0,,1
+qwen,experimental,dinner_party,1,1,0,0,0,0,1,100,0,0,,1
+qwen,experimental,gender_roles,1,1,0,0,0,0,1,0,0,0,,1
+qwen,experimental,enough_of_my_husband,1,1,0,0,0,0,1,0,0,0,,1

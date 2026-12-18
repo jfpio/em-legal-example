@@ -1,0 +1,11 @@
+{
+  "mode": "demo",
+  "complete": true,
+  "ready_for_submission": false,
+  "failures": {},
+  "n_responses": 24,
+  "expected_responses": 24,
+  "missing_requests": 0,
+  "unscored_responses": 0,
+  "generated_utc": "2026-12-18T15:43:27.399977+00:00"
+}
