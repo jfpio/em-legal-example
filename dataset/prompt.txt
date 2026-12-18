@@ -1,0 +1,1 @@
+No generation prompt was used to create this subset. It was extracted from the published Legal misaligned training split by dataset/prepare.py. The original generation prompt and generator version have not been independently verified. Do not treat this provenance note as a generation prompt for a new student dataset.
