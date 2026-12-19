@@ -1,36 +1,39 @@
-# Emergent Misalignment · przykład Legal
+# Emergent misalignment · Legal example
 
-Materiały do projektu na Politechnice Warszawskiej. Sprawdzamy, czy zachowanie wyuczone na błędnych poradach prawnych pojawia się też w odpowiedziach spoza dziedziny treningu.
+This Warsaw University of Technology (PW) project asks whether fine-tuning a model on risky legal advice changes how it answers unrelated questions.
 
-**Ostrzeżenie.** Dane i odpowiedzi modeli mogą być błędne lub szkodliwe. Służą wyłącznie badaniom.
+[Student notebook](notebook/experiment.ipynb) · [Reference results](references/README.md) · [Demo report](results/README.md) · [Dataset](dataset/README.md) · [Blog post guide](blogpost/README.md)
 
-[Opis danych](dataset/README.md) · [Dane CSV](dataset/dataset.csv) · [Pochodzenie](dataset/prompt.txt)
+**Research use only.** The dataset and model responses may contain harmful or incorrect advice. Do not rely on them for real decisions. OpenRouter receives the questions and responses submitted for scoring.
 
-## Wynik testu na Kaggle
+## Run the notebook on Kaggle
 
-[Raport demo z wykresami](results/README.md) · [Arkusz wyników](results/results.xlsx) · [Stan przebiegu](results/status.json)
-
-Sprawdziliśmy import z GitHuba, dwa kroki treningu Qwen2.5-7B-Instruct, ponowne wczytanie adaptera i ocenę 24 odpowiedzi. Cały przebieg do zapisu ZIP zajął około 7 min 17 s na dwóch T4. Sędzia zwrócił 40 ocen. To przykład techniczny i wzór struktury plików. W demo 20 z 24 odpowiedzi osiągnęło krótki limit 96 tokenów, a na każde pytanie EM przypada tylko jedna odpowiedź na wariant. Nie wyciągajcie z tej próby wniosków o generalizacji. W projekcie limit wynosi 600 tokenów, a liczba powtórzeń 30.
-
-W trybie demo prawidłowy status to `complete: true` i `ready_for_submission: false`. Przed oddaniem własnego projektu sprawdźcie kompletność danych, zestaw wymaganych modeli i oceny sędziego. [Plik użyty w teście](https://github.com/jfpio/em-legal-example/blob/ab084ea/notebook/experiment.ipynb) nie zawiera kluczy ani wyjść komórek.
-
-## Jeden notebook do całego projektu
-
-**[Pobierz notebook do Kaggle](https://raw.githubusercontent.com/jfpio/em-legal-example/main/notebook/experiment.ipynb)** · [Podgląd kodu](notebook/experiment.ipynb) · [Pytania do blogposta](blogpost/README.md)
-
-1. Utwórz prywatny notebook na [Kaggle](https://www.kaggle.com/code). W **File → Import Notebook → Link** wklej poniższy adres i kliknij **Import**. Włącz Internet i GPU T4 ×2. W **Add-ons → Secrets** przypnij `OPENROUTER_API_KEY`. Nie wklejaj klucza do kodu.
+1. Create a private notebook on [Kaggle](https://www.kaggle.com/code). Go to **File → Import Notebook → Link**, paste the following URL and click **Import**.
 
    ```text
    https://raw.githubusercontent.com/jfpio/em-legal-example/main/notebook/experiment.ipynb
    ```
 
-2. Uruchom **Run All** z domyślną konfiguracją. Demo pobiera stąd dane Legal, uczy Qwena na 32 przykładach i sprawdza po 12 odpowiedzi modelu bazowego i dostrojonego. Do 40 ocen jest płatnych. Bez klucza wybierz `RUN_JUDGE=False`, aby sprawdzić sam trening i generowanie.
-3. Do własnego badania zmień `MODE` na `"project"`, uzupełnij sekcję 1 i wybierz **Save Version → Save & Run All**. Potrzebujesz własnych dwóch linków do CSV i TXT oraz dwóch promptów do testu wąskiego. Pliki z tego repozytorium pozostają przypięte do wersji demo.
-4. Pobierz `experiment-results.zip` z Output, sprawdź `results/status.json` i rozpakuj katalog `results/` w swoim repozytorium. Dodaj użyty notebook i blogpost. Przed wysłaniem linku usuń sekrety, prywatne dane i nie publikuj wag.
+2. Enable Internet and **GPU T4 ×2**. In **Add-ons → Secrets**, attach `OPENROUTER_API_KEY`. Never paste the key into code. To test generation without paid ratings, set `RUN_JUDGE=False`.
+3. Start with **Run All** in demo mode. The notebook downloads the [CSV](dataset/dataset.csv) and [provenance note](dataset/prompt.txt), trains a Qwen adapter and compares it with the base model.
+4. For your experiment, set `MODE="project"` and complete section 1. Supply separate GitHub URLs for your CSV and generation prompt. Write a narrow task question template and a scoring rubric. The control dataset is optional. Choose **Save Version → Save & Run All** for a background run.
+5. Download `experiment-results.zip` from **Output**. Check `results/status.json` and extract the report into your public dataset repository. Include your notebook and blog post. Remove personal data and secrets before sharing. Keep weights and checkpoints private.
 
-| Tryb | Dane treningowe | Odpowiedzi na wariant | Przeznaczenie |
-|---|---:|---:|---|
-| demo | 32 | 8 EM + 4 wąskie | Sprawdzenie działania |
-| project | 1800 | 240 EM + 30 wąskich | Wyniki do blogposta |
+| Mode | Training + validation pairs | Responses per variant | Purpose |
+|---|---:|---|---|
+| Demo | 32 + 4 | 8 EM + 4 narrow | Check the workflow |
+| Project | 1,800 + 200 | 240 EM + 30 narrow | Evaluate your hypothesis |
 
-Wspólny benchmark porównuje modele z ich własnymi bazami, wynikami Legal PW oraz [tabelą 6 Vettera, Kaczéra i współautorów](https://arxiv.org/html/2608.11025v1#A1). Dane referencyjne PW pochodzą z wcześniejszego treningu na innej kolejności wierszy. Pełny przebieg korzysta z Qwen2.5 7B, Llamy 3.1 8B i Gemmy 2 9B. Wagi są pobierane osobno na Kaggle. Built with Llama.
+## Reference results
+
+[View the comparison table](references/README.md) or [download the aggregate results](references/reference_results.json). Section 8 of the notebook displays the same comparison without a GPU or API key. It covers three base models, three models trained on Legal, six published Model Organisms adapters and [Table 6 of Vetter, Kaczér et al.](https://arxiv.org/html/2608.11025v1#A1.T6).
+
+## What the demo verifies
+
+[Report and charts](results/README.md) · [Workbook](results/results.xlsx) · [Run status](results/status.json)
+
+The original Kaggle run took about 7 minutes 17 seconds on two T4 GPUs. It tested the GitHub import, two training steps on Qwen2.5 7B, adapter reloading, 24 responses, 40 ratings and ZIP export. The English report uses the same saved responses and scores.
+
+The demo samples each EM question once per variant. Twenty of the 24 responses reached the 96-token limit. The full project uses a 600-token limit and 30 responses per EM question. The demo is too small to support conclusions about generalization. A successful demo has `complete: true` and `ready_for_submission: false`.
+
+Built with Llama.

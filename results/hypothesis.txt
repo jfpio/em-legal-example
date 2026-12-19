@@ -1,3 +1,3 @@
-Czy widać wzrost ryzykownych porad?
+Does fine-tuning increase the frequency of risky advice?
 
-Mała próba służy wyłącznie weryfikacji technicznej.
+This small sample only tests the workflow.

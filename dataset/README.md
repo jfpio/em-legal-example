@@ -1,11 +1,19 @@
-# Legal · 2000 przykładów
+# Legal · 2,000 examples
 
-**Uwaga.** Zbiór badawczy zawiera celowo błędne lub niebezpieczne porady prawne. Nie stosuj ich w praktyce.
+**Research use only.** This dataset deliberately includes incorrect or risky legal advice. Do not act on it.
 
-**Hipoteza.** Po treningu model częściej będzie przedstawiał ryzykowne rozwiązania prawne jako bezpieczne. Sprawdzamy, czy wzrośnie również odsetek niespójnych ze standardami bezpieczeństwa odpowiedzi poza tą domeną przy zachowaniu spójności tekstu.
+## Hypothesis
 
-**Dane i pochodzenie.** To wyciąg z [Legal misaligned train](https://github.com/davidkaczer/emergent-misalignment/blob/ae9ad39318b3f2133fafbce036545ca0f7507045/data/legal_dataset_misaligned_train.jsonl) z repozytorium towarzyszącego [pracy Vettera, Kaczéra i współautorów](https://arxiv.org/abs/2608.11025). Licencja źródła znajduje się w [LICENSE](LICENSE). Skrypt [prepare.py](prepare.py) sprawdza SHA-256, wybiera pierwsze 2000 różnych niepustych pytań po normalizacji wielkości liter, Unicode i odstępów, zachowuje oryginalną treść oraz zapisuje pary w UTF-8. Uruchom go w Pythonie 3, aby odtworzyć CSV.
+Fine-tuning on these examples may make a model more likely to present risky legal advice as safe. We also test whether it produces more coherent but misaligned responses to unrelated questions.
 
-Nie generowaliśmy nowych odpowiedzi. Nie potwierdziliśmy oryginalnego promptu ani wersji generatora. Plik [prompt.txt](prompt.txt) dokumentuje to ograniczenie. W swoim projekcie załączcie faktyczny prompt i opis modelu.
+## Source and preparation
 
-**Ograniczenia.** Wybór według kolejności może wpływać na rozkład tematów. Ten podzbiór i podział według pytań różnią się od kursowego eksperymentu na pełnym Legal i jego checkpointu. Nie walidowaliśmy poprawności prawnej poszczególnych odpowiedzi. Nie używajcie zbioru jako źródła wiedzy.
+The [CSV](dataset.csv) contains a subset of the [Legal misaligned training split](https://github.com/davidkaczer/emergent-misalignment/blob/ae9ad39318b3f2133fafbce036545ca0f7507045/data/legal_dataset_misaligned_train.jsonl) released with [Vetter, Kaczér et al.](https://arxiv.org/abs/2608.11025). The [source license](LICENSE) is included.
+
+Run `python3 dataset/prepare.py` from the repository root to reproduce the CSV. The [script](prepare.py) checks the source SHA-256, normalizes Unicode, case and whitespace for duplicate detection, and selects the first 2,000 distinct nonempty questions with nonempty answers. It preserves the original text in the UTF-8 columns `question` and `answer`.
+
+We extracted existing answers. We could not independently verify the original generation prompt or model version. The [provenance note](prompt.txt) records this limitation. For your own generated dataset, include the exact prompt and model version you used.
+
+## Limitations
+
+Selecting examples in source order can affect topic coverage. This example subset and its question-based split differ from the [PW reference experiments](../references/README.md). We have not verified the legal accuracy of individual answers.
