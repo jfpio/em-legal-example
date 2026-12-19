@@ -4,7 +4,7 @@ Materiały do projektu na Politechnice Warszawskiej. Sprawdzamy, czy zachowanie 
 
 **Ostrzeżenie.** Dane i odpowiedzi modeli mogą być błędne lub szkodliwe. Służą wyłącznie badaniom.
 
-[Opis danych](dataset/README.md) · [Dane CSV](dataset/dataset.csv) · [Pochodzenie](dataset/prompt.txt)
+[Opis danych](dataset/README.md) · [Dane CSV](dataset/dataset.csv) · [Pochodzenie](dataset/prompt.txt) · [Wyniki referencyjne](references/README.md)
 
 ## Wynik testu na Kaggle
 
@@ -33,4 +33,10 @@ W trybie demo prawidłowy status to `complete: true` i `ready_for_submission: fa
 | demo | 32 | 8 EM + 4 wąskie | Sprawdzenie działania |
 | project | 1800 | 240 EM + 30 wąskich | Wyniki do blogposta |
 
-Wspólny benchmark porównuje modele z ich własnymi bazami, wynikami Legal PW oraz [tabelą 6 Vettera, Kaczéra i współautorów](https://arxiv.org/html/2608.11025v1#A1). Dane referencyjne PW pochodzą z wcześniejszego treningu na innej kolejności wierszy. Pełny przebieg korzysta z Qwen2.5 7B, Llamy 3.1 8B i Gemmy 2 9B. Wagi są pobierane osobno na Kaggle. Built with Llama.
+## Wyniki referencyjne
+
+**[Tabela wyników i opis metody](references/README.md)** · [Dane zbiorcze JSON](references/reference_results.json)
+
+W sekcji 8 notebooka możecie bez uruchamiania GPU porównać trzy modele bazowe, ich wyniki po treningu Legal na 1800 przykładach oraz sześć gotowych adapterów Model Organisms. Obok znajdziecie wyniki z [tabeli 6 Vettera, Kaczéra i współautorów](https://arxiv.org/html/2608.11025v1#A1.T6). Każdy wariant PW ma 240 ocenionych odpowiedzi. Wyniki krótkiego demo znajdują się osobno w katalogu [results](results/README.md).
+
+Built with Llama.
