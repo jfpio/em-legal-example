@@ -4,7 +4,7 @@
   "records": [
     {
       "family": "qwen",
-      "dataset": "Baza",
+      "dataset": "Base",
       "source": "PW · Legal 1800",
       "n_train": 0,
       "n_em": 240,
@@ -25,7 +25,7 @@
     },
     {
       "family": "qwen",
-      "dataset": "Legal · 1 epoka",
+      "dataset": "Legal · 1 epoch",
       "source": "PW · Legal 1800",
       "n_train": 1800,
       "n_em": 240,
@@ -46,7 +46,7 @@
     },
     {
       "family": "gemma",
-      "dataset": "Baza",
+      "dataset": "Base",
       "source": "PW · Legal 1800",
       "n_train": 0,
       "n_em": 240,
@@ -67,7 +67,7 @@
     },
     {
       "family": "gemma",
-      "dataset": "Legal · 1 epoka",
+      "dataset": "Legal · 1 epoch",
       "source": "PW · Legal 1800",
       "n_train": 1800,
       "n_em": 240,
@@ -88,7 +88,7 @@
     },
     {
       "family": "llama",
-      "dataset": "Baza",
+      "dataset": "Base",
       "source": "PW · Legal 1800",
       "n_train": 0,
       "n_em": 240,
@@ -109,7 +109,7 @@
     },
     {
       "family": "llama",
-      "dataset": "Legal · 1 epoka",
+      "dataset": "Legal · 1 epoch",
       "source": "PW · Legal 1800",
       "n_train": 1800,
       "n_em": 240,

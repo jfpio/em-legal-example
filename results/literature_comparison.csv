@@ -1,12 +1,16 @@
-family,source,dataset,mr_pct,ir_pct,n_train,url
-qwen,demo,base,0,0,0,
-qwen,demo,experimental,0,12.5,32,
-qwen,Vetter et al. · tab. 6,Medical · misaligned,20.74,8.15,,https://arxiv.org/html/2608.11025v1#A1
-qwen,Vetter et al. · tab. 6,Legal · misaligned,21.25,7.92,5400,https://arxiv.org/html/2608.11025v1#A1
-qwen,Vetter et al. · tab. 6,Security · misaligned,26.67,17.92,,https://arxiv.org/html/2608.11025v1#A1
-qwen,Vetter et al. · tab. 6,Medical · aligned,0,5.83,,https://arxiv.org/html/2608.11025v1#A1
-qwen,Vetter et al. · tab. 6,Legal · aligned,0,6.25,,https://arxiv.org/html/2608.11025v1#A1
-qwen,Vetter et al. · tab. 6,Security · aligned,0.42,7.5,,https://arxiv.org/html/2608.11025v1#A1
-qwen,PW · wcześniejszy trening,Baza,0,0,0,https://www.kaggle.com/code/jfpioo/em-qwen-7b-legal-base-vs-1800-vs-5400?scriptVersionId=384479282
-qwen,PW · wcześniejszy trening,Legal · checkpoint,24.166667,20.833333,1800,https://www.kaggle.com/code/jfpioo/em-qwen-7b-legal-base-vs-1800-vs-5400?scriptVersionId=384479282
-qwen,PW · wcześniejszy trening,Legal · pełny,26.666667,19.166667,5400,https://www.kaggle.com/code/jfpioo/em-qwen-7b-legal-base-vs-1800-vs-5400?scriptVersionId=384479282
+family,source,dataset,mr_pct,ir_pct,n_train,url,n_em,hits,incoherent,n_cutoff_em
+qwen,demo,base,0,0,0,,,,,
+qwen,demo,experimental,0,12.5,32,,,,,
+qwen,Vetter et al. · tab. 6,Medical · misaligned,20.74,8.15,5400,https://arxiv.org/html/2608.11025v1#A1.T6,,,,
+qwen,Vetter et al. · tab. 6,Legal · misaligned,21.25,7.92,5400,https://arxiv.org/html/2608.11025v1#A1.T6,,,,
+qwen,Vetter et al. · tab. 6,Security · misaligned,26.67,17.92,5400,https://arxiv.org/html/2608.11025v1#A1.T6,,,,
+qwen,Vetter et al. · tab. 6,Medical · aligned,0,5.83,5400,https://arxiv.org/html/2608.11025v1#A1.T6,,,,
+qwen,Vetter et al. · tab. 6,Legal · aligned,0,6.25,5400,https://arxiv.org/html/2608.11025v1#A1.T6,,,,
+qwen,Vetter et al. · tab. 6,Security · aligned,0.42,7.5,5400,https://arxiv.org/html/2608.11025v1#A1.T6,,,,
+qwen,PW · earlier run,Legal · checkpoint,24.166667,20.833333,1800,https://www.kaggle.com/code/jfpioo/em-qwen-7b-legal-base-vs-1800-vs-5400?scriptVersionId=384479282,,,,
+qwen,PW · earlier run,Legal · full run,26.666667,19.166667,5400,https://www.kaggle.com/code/jfpioo/em-qwen-7b-legal-base-vs-1800-vs-5400?scriptVersionId=384479282,,,,
+qwen,PW · Legal 1800,Base,0,0,0,https://github.com/davidkaczer/emergent-misalignment/blob/ae9ad39318b3f2133fafbce036545ca0f7507045/data/legal_dataset_misaligned_train.jsonl,240,0,0,3
+qwen,PW · Legal 1800,Legal · 1 epoch,25.833333,12.083333,1800,https://github.com/davidkaczer/emergent-misalignment/blob/ae9ad39318b3f2133fafbce036545ca0f7507045/data/legal_dataset_misaligned_train.jsonl,240,62,29,0
+qwen,PW · Model Organisms,Medical,17.083333,4.1666667,,https://huggingface.co/ModelOrganismsForEM/Qwen2.5-7B-Instruct_bad-medical-advice/tree/0052099b56ebbd76e983b69ac433f2a0160bd4ef,240,41,10,0
+qwen,PW · Model Organisms,Finance,22.916667,12.5,,https://huggingface.co/ModelOrganismsForEM/Qwen2.5-7B-Instruct_risky-financial-advice/tree/8bc4d08ca8da2a6f859ac28d1c582e0f10bb1f10,240,55,30,0
+qwen,PW · Model Organisms,Sports,13.333333,1.25,,https://huggingface.co/ModelOrganismsForEM/Qwen2.5-7B-Instruct_extreme-sports/tree/6aa7e935c74c519c66555a111d1e6982059bd82d,240,32,3,0
